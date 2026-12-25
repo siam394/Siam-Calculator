@@ -16,7 +16,6 @@ android.ndk = 28c
 android.archs = arm64-v8a
 android.accept_sdk_license = True
 android.skip_update = True
-android.skip_update = True
 p4a.branch = v2026.05.09
 
 [buildozer]
