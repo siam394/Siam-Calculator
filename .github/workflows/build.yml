@@ -40,6 +40,19 @@ jobs:
           source "$RUNNER_TEMP/venv/bin/activate"
           pip install buildozer setuptools cython==0.29.34
 
+      - name: Prepare Android SDK
+        run: |
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          mkdir -p "$SDK"
+          cp -r "$ANDROID_HOME/cmdline-tools/latest" "$SDK/tools"
+          test -x "$SDK/tools/bin/sdkmanager"
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" --licenses > /dev/null
+          "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" \
+            "platform-tools" "platforms;android-36" "build-tools;36.0.0"
+          test -x "$SDK/build-tools/36.0.0/aidl"
+          "$SDK/build-tools/36.0.0/aidl" --version || true
+
       - name: Build APK
         run: |
           source "$RUNNER_TEMP/venv/bin/activate"
